@@ -1,28 +1,26 @@
-import { useRouter } from "next/router";
 import SearchForm from "@/components/SearchForm";
 import ProductList from "../components/ProductList";
-import {useEffect, useState} from "react";
 import axios from "../lib/axios";
-import Header from "@/components/Header";
-import Container from "../components/Container";   // 원래: import axios from "axios";
 import styles from "../styles/Search.module.css";
 import Head from "next/head";
 
-export default function Search() {
+export async function getServerSideProps(context) {
 
-    const [products, setProducts] = useState([]);
-    const router = useRouter();
-    const { q } = router.query;
+    const q = context.query['q'];
 
-    async function getProducts(query) {
-        const res = await axios.get(`/products/?q=${query}`);
-        const nextProducts = res.data.results;
-        setProducts(nextProducts);
+        const res = await axios.get(`/products/?q=${q}`);
+        const products = res.data.results ?? [];
+
+    return {
+        props: {
+            products,
+            q,
+        }
     }
+}
 
-    useEffect(() => {
-        getProducts(q);
-    }, [q]);
+
+export default function Search({ q, products }) {
 
     return (
         <>
