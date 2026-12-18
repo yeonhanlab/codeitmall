@@ -14,6 +14,12 @@
   outline: none;
 }
 
+:global(.light) .searchInput {
+  color: #1f1f1f;
+  background-color: #f9f9f9;
+  border: 1px solid #cfcfcf;
+}
+
 .searchButton {
   padding: 16px 40px;
   font-weight: 700;
