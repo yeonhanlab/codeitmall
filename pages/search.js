@@ -5,23 +5,20 @@ import styles from "../styles/Search.module.css";
 import Head from "next/head";
 
 export async function getServerSideProps(context) {
+    const q = context.query["q"];
 
-    const q = context.query['q'];
-
-        const res = await axios.get(`/products/?q=${q}`);
-        const products = res.data.results ?? [];
+    const res = await axios.get(`/products/?q=${q}`);
+    const products = res.data.results ?? [];
 
     return {
         props: {
             products,
             q,
-        }
-    }
+        },
+    };
 }
 
-
 export default function Search({ q, products }) {
-
     return (
         <>
             <Head>
@@ -33,6 +30,5 @@ export default function Search({ q, products }) {
             </h2>
             <ProductList className={styles.productList} products={products} />
         </>
-
     );
 }

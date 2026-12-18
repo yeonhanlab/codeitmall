@@ -1,18 +1,18 @@
 import SearchForm from "../components/SearchForm";
 import ProductList from "../components/ProductList";
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 import axios from "../lib/axios";
 import styles from "../styles/Home.module.css";
 import Head from "next/head";
 
 export async function getStaticProps() {
-    const res = await axios.get('/products/');
+    const res = await axios.get("/products/");
     const products = res.data.results;
     return {
         props: {
             products,
-        }
-    }
+        },
+    };
 }
 
 export default function Home({ products }) {

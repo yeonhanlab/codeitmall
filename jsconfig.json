@@ -1,8 +1,8 @@
 {
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./*"]
-    },
-    "jsx": "react"
-  }
+    "compilerOptions": {
+        "paths": {
+            "@/*": ["./*"]
+        },
+        "jsx": "react"
+    }
 }
